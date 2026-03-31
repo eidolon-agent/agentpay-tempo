@@ -105,10 +105,29 @@ PaymentStream deployed at: 0x5FbDB2315678afecb367f032d93F642f64180aa3
 AgentRegistry deployed at: 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
 ```
 
-### 3. Run Demo
+### 3. Run Fullstack Demo (Complete Stack)
 
 ```bash
-# Full streaming payment lifecycle
+# Start localnet + deploy contracts + launch dashboard (3-in-1!)
+./fullstack_demo.sh
+```
+
+**What it does:**
+- ⚡ Starts Anvil localnet
+- 🏗️  Deploys PaymentStream & AgentRegistry
+- 🎨 Updates dashboard with contract addresses
+- 🖥️  Launches React dashboard at http://localhost:3001
+
+**Dashboard Features:**
+- Connect wallet (MetaMask)
+- View active payment streams
+- Monitor budget usage with BudgetGuard
+- Create/start/claim streams in real-time
+
+### 4. Run Demo (Contracts Only)
+
+```bash
+# Full streaming payment lifecycle (contracts only)
 ./demo_stream.sh
 ```
 
@@ -119,18 +138,48 @@ AgentRegistry deployed at: 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
 - Claims payments
 - Verifies balance
 
-### 4. Test SDK
+### 5. Test Python SDK
 
 ```bash
-# Python SDK integration
-cd sdk
-python3 -c "
-from tempo_network import TempoNetwork
-net = TempoNetwork('localnet')
-print('✓ Connected to:', net.rpc_url)
-print('✓ PaymentStream:', net.payment_stream_address)
-print('✓ AgentRegistry:', net.agent_registry_address)
-"
+# Run full SDK demo with budget guard integration
+python3 sdk_demo.py
+```
+
+**SDK Features:**
+- `TempoNetwork` - Auto-configuration for localnet/moderato/mainnet
+- `PaymentStream` - Create, start, pause, claim streams
+- `BudgetGuard` - Session limits, per-request caps, spending analytics
+
+**Manual SDK Usage:**
+```python
+from sdk.tempo_network import TempoNetwork
+from sdk.payment_stream import PaymentStream
+from sdk.budget_guard import BudgetGuard
+
+# Connect
+network = TempoNetwork('localnet')
+
+# Create stream
+stream = PaymentStream(network)
+tx = stream.create_stream(
+    recipient="0x...",
+    rate_per_second=1.0,
+    total_amount=10.0
+)
+
+# Budget control
+guard = BudgetGuard(network)
+guard.set_session_limit("agent_001", daily_limit=100.0)
+if guard.can_transfer("agent_001", 5.0):
+    print("✓ Payment allowed")
+```
+
+### 6. Start Dashboard Manually
+
+```bash
+# Start dashboard with deployed contracts
+cd dashboard
+pnpm dev  # http://localhost:3001
 ```
 
 ---
