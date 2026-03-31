@@ -1,38 +1,43 @@
-
-# Python
-*.pyc
-__pycache__/
-*.pyo
-*.egg-info/
-dist/
-build/
-.venv/
-venv/
-ENV/
+# Forge
+out/
+cache/
+broadcast/
+lib/
 
 # Node
 node_modules/
+.pnpm-store/
+next-env.d.ts
 .next/
-out/
 *.log
 
-# Environment
-.env
-.env.local
-*.pem
-*.key
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+ENV/
+*.egg-info/
+dist/
+build/
 
 # IDE
-.vscode/
 .idea/
+.vscode/
 *.swp
 *.swo
-
-# Test coverage
-.coverage
-htmlcov/
-.pytest_cache/
 
 # OS
 .DS_Store
 Thumbs.db
+
+# Environment
+.env
+.env.local
+*.env
+
+# Deployment
+deployments/*.json
+!deployments/.gitkeep
